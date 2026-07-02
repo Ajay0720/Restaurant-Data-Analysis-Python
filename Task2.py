@@ -1,0 +1,12 @@
+import pandas as pd
+df = pd.read_csv("Dataset.csv")
+print(df.head())
+city_count = df["City"].value_counts()
+print("City with Highest Number of Restaurants:")
+print(city_count.head(1))
+average_rating =df.groupby("City")["Aggregate rating"].mean().round(2)
+print("\nAverage Rating of Each City:")
+print(average_rating)
+highest_rating = average_rating.sort_values(ascending=False)
+print("\nCity with Highest Average Rating:")
+print(highest_rating.head(1))

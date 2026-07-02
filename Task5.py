@@ -1,0 +1,16 @@
+import pandas as pd
+df = pd.read_csv("Dataset.csv")
+rating_distribution=df["Aggregate rating"].value_counts().sort_index()
+print("Distribution of Aggregate Ratings:")
+print(rating_distribution)
+df["Rating Range"] = pd.cut(df["Aggregate rating"],bins=[0, 1, 2, 3, 4, 5],
+                            labels=["0-1", "1-2", "2-3", "3-4", "4-5"],include_lowest=True)
+rating_range_dist = df["Rating Range"].value_counts().sort_index()
+print("\nDistribution of Rating Ranges:")
+print(rating_range_dist)
+most_common_range = rating_range_dist.idxmax()
+print("\nMost Common Rating Range:")
+print(most_common_range)
+average_votes =df["Votes"].mean()
+print("\nAverage Number of Votes:")
+print(round(average_votes, 2))
